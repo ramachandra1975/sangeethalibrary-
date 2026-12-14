@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sangīta Library: 72 Melakartas, Kṛtis and Manodharma Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#17231f;--mut:#5b6b66;--ac:#0f6b6b;--gd:#b87a08;--card:#fff;--bd:#cfd8d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#e3ece8;--mut:#93a8a1;--ac:#4fc3c0;--gd:#e0b04a;--card:#000;--bd:#2b3d38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#e3ece8;--mut:#93a8a1;--ac:#4fc3c0;--gd:#e0b04a;--card:#000;--bd:#2b3d38;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 6px;line-height:1.15;font-weight:600}
+h2{font-size:24px;margin:28px 0 8px}h3{font-size:18px;margin:18px 0 4px;color:var(--ac)}
+.sub{color:var(--mut);max-width:70ch;margin:0}
+nav{display:flex;gap:4px;flex-wrap:wrap;max-width:1100px;margin:14px auto 0;padding:0 20px;border-bottom:1px solid var(--bd)}
+nav button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;color:var(--mut);cursor:pointer}
+nav button[aria-selected=true]{color:var(--fg);border-color:var(--gd)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:8px 20px 60px}
+section{display:none}section.on{display:block}
+p{max-width:75ch}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:14px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:96px repeat(6,minmax(92px,1fr));gap:4px;min-width:720px}
+.wrap{overflow-x:auto}
+.rowh{font-size:13px;color:var(--mut);align-self:center}
+.cell{font:inherit;font-size:13px;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:3px;padding:5px 6px;cursor:pointer;color:var(--fg);line-height:1.25}
+.cell b{display:block;color:var(--gd);font-weight:600}
+.cell.sel{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.cell.dim{opacity:.25}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+input,select,textarea{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:6px 8px;max-width:100%}
+textarea{width:100%}
+.btn{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:4px;padding:7px 14px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:none;color:var(--ac);border:1px solid var(--ac)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:8px 0}.row label{display:block;font-size:14px;color:var(--mut)}
+.note{font-size:15px;color:var(--mut);border-left:3px solid var(--gd);padding-left:10px;max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.mark{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--gd);font-weight:600}
+.studios{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0 18px}
+.studios button{font:inherit;text-align:left;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:4px;padding:10px 12px;color:var(--fg);cursor:pointer}
+.studios b{display:block}.studios span{font-size:14px;color:var(--mut)}
+.bar{max-width:1100px;margin:8px auto 0;padding:0 20px}
+.sl{min-height:300px;font-size:20px}.sl h2{font-size:30px}
+@media print{nav,.noprint,.btn{display:none!important}section{display:block!important}#slides{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style></head><body>
+<header><div class="mark">Cultural Musings</div><h1>Sangīta Library</h1>
+<p class="sub">The 72 melakarta ragas generated from their own arithmetic, an index of kṛtis by Dīkṣitar, Śyāma Śāstri and Tyāgarāja, mathematical, philosophical and neuro-scientific analysis, and a lab for composing with your own swaras.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<div class="bar noprint"><button class="btn alt" id="xdoc">Save as Word (.docx)</button><button class="btn alt" id="xpdf">Print or save as PDF</button><span id="xmsg" class="note" aria-live="polite"></span></div>
+<main>
+<section id="intro"><h2>Introduction</h2>
+<div class="studios noprint"><button onclick="show('mela')"><b>Melakarta Studio</b><span>72 parent scales</span></button><button onclick="show('kritis')"><b>Kṛti Library</b><span>Trinity compositions</span></button><button onclick="show('tala')"><b>Tāla Studio</b><span>175 tālas</span></button><button onclick="show('lab')"><b>Swara Lab</b><span>Play, improvise, invent swaras</span></button><button onclick="show('analyze')"><b>Analysis Studio</b><span>Śloka and swara analysis</span></button><button onclick="show('paper')"><b>Research Studio</b><span>Paper, slides, export</span></button></div>
+<p>A melakarta is a parent scale: seven notes in ascending order, with Sa and Pa fixed and four notes chosen. The system rests on 12 semitone positions and 16 named swarasthanas (R1 R2 R3, G1 G2 G3, M1 M2, D1 D2 D3, N1 N2 N3, plus S and P). Ri and Ga share three positions, as do Dha and Ni, and a scale may not repeat a letter, which is why Ri2 and Ga1 (the same pitch) never appear together as R2 G1.</p>
+<div class="card"><h3>Why exactly 72</h3>
+<p>Choose the madhyama (2 ways: M1 or M2), the Ri–Ga pair (6 ways: R1G1, R1G2, R1G3, R2G2, R2G3, R3G3) and the Dha–Ni pair (6 ways, same pattern). So 2 × 6 × 6 = 72. Every raga number n is read as n − 1 = 6c + p: the chakra c (0–11) fixes the madhyama and the Ri–Ga pair, and the position p (0–5) fixes the Dha–Ni pair. The 12 chakras carry traditional number-words (Indu, Netra, Agni, Veda, Bāṇa, Ṛtu, Ṛṣi, Vasu, Brahma, Diśi, Rudra, Āditya), and the names of the melakartas encode their numbers by the Kaṭapayādi sūtra. Counting derived (janya) scale shapes, the commonly cited figure is 72 × 483 = 34,776 possible ragas.</p></div>
+<div class="card"><h3>How to use this library</h3>
+<p><b>Melakartas</b> shows the full chart; select any raga for its scale, interval arithmetic, just-intonation ratios, a harmonic-simplicity index and interpretive notes. <b>Kṛtis</b> lists compositions linked to their raga. <b>Manodharma and Neuro</b> sets out research framing for dharma, manodharma, niraval and kalpana swaram. <b>Swara Lab</b> plays notation, generates kalpana swaram and accepts swaras you define yourself.</p>
+<p class="note">Scope: the kṛti index is a seed set of well-attested works; add your own entries in the Kṛtis tab. The neuro section states hypotheses for study design, not clinical claims or treatment advice.</p></div></section>
+
+<section id="mela"><h2>The 72 Melakartas</h2>
+<div class="row"><div><label for="q">Search name or number</label><input id="q" placeholder="e.g. Kalyani or 29"></div>
+<div><label for="cf">Chakra</label><select id="cf"></select></div></div>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+<div id="detail" class="card" aria-live="polite">Select a raga to see its analysis.</div></section>
+
+<section id="kritis"><h2>Kṛtis by the Trinity</h2>
+<div class="row"><div><label for="kf">Composer</label><select id="kf"><option>All</option><option>Dīkṣitar</option><option>Śyāma Śāstri</option><option>Tyāgarāja</option></select></div></div>
+<div class="wrap"><table><thead><tr><th>Composer</th><th>Kṛti</th><th>Raga</th><th>Melakarta</th></tr></thead><tbody id="kt"></tbody></table></div>
+<h3>Add an entry</h3>
+<div class="row"><input id="ac" placeholder="Composer"><input id="at" placeholder="Kṛti title"><input id="ar" placeholder="Raga"><input id="am" type="number" min="1" max="72" placeholder="Parent mela #"><button class="btn" id="aadd">Add kṛti</button></div></section>
+
+<section id="neuro"><h2>Manodharma and Neuro Analysis</h2>
+<p class="note">These are research hypotheses with suggested measures. Evidence specific to Carnatic music is thin; the strongest analogues come from improvisation, memory and language studies in other traditions.</p>
+<div class="two">
+<div class="card"><h3>Dharma: the fixed composition (kalpita)</h3><p>Reproducing a kṛti from memory engages auditory cortex, hippocampal–prefrontal memory systems and motor planning for the voice. Hypothesis: expert performers show lower effort-related prefrontal activity on fixed material than on improvised material. Measures: EEG alpha/theta power, fMRI contrast of memorised versus novel phrases.</p></div>
+<div class="card"><h3>Manodharma: improvisation</h3><p>Studies of jazz freestyle (for example Limb and Braun, 2008) report reduced dorsolateral prefrontal activity with increased medial prefrontal activity during improvisation. Hypothesis: the same pattern appears in rāga ālāpana, with gamaka control adding strong sensorimotor involvement. Measures: compare ālāpana against memorised phrases in the same rāga.</p></div>
+<div class="card"><h3>Niraval and śloka: text-bound elaboration</h3><p>Niraval varies the melody of one line of text while the words stay fixed, so syllable placement, language processing (left inferior frontal regions) and melodic generation must be integrated. Śloka and vākya recitation adds metre (chandas) and phonological memory. Hypothesis: niraval costs more working memory than free ālāpana. Measures: dual-task interference, EEG during text-fixed versus text-free elaboration.</p></div>
+<div class="card"><h3>Kalpana swaram: rule-bound combinatorics</h3><p>Swara patterns are generated within the raga’s note set and must resolve on a chosen note at the tala’s sama. This recruits working memory, counting, and rule application (frontoparietal networks). The Swara Lab’s generator produces controlled stimuli: fixed length, fixed raga, fixed resolution note.</p></div></div>
+<div class="card"><h3>Raga as a stimulus variable</h3><p>Each raga page reports a harmonic-simplicity index (mean log₂ of numerator × denominator of its just ratios; lower means simpler ratios to Sa) and the count of large steps (3 semitones or more). Use these as covariates so that differences between ragas in a study are not confused with differences in acoustic roughness. Pair with listener familiarity ratings, since enculturation strongly affects responses.</p></div></section>
+
+<section id="lab"><h2>Swara Lab</h2>
+<div class="row"><div><label for="lm">Melakarta</label><select id="lm"></select></div>
+<div><label for="lt">Sa (Hz)</label><input id="lt" type="number" value="220" min="80" max="440" style="width:90px"></div>
+<div><label for="lb">Speed (notes/sec)</label><input id="lb" type="number" value="3" min="1" max="8" step="0.5" style="width:90px"></div></div>
+<label for="ln">Notation</label>
+<textarea id="ln" rows="3" class="mono">s r g m p d n s' n d p m g r s</textarea>
+<p class="note">Letters s r g m p d n take the raga’s own variants. Add ' for the upper octave or . for the lower. A comma holds the previous note; a dash is a rest. Your own swaras are written by name.</p>
+<h3>Your own swaras</h3>
+<p>One per line as <span class="mono">Name=ratio</span> (ratio to Sa, for example <span class="mono">X1=1.07</span> or <span class="mono">Z=7/6</span>). Names start with a capital letter.</p>
+<textarea id="lc" rows="3" class="mono" placeholder="X1=1.07&#10;Z=7/6"></textarea>
+<div class="row"><div><label for="lk">Kalpana length (notes)</label><input id="lk" type="number" value="16" min="4" max="64" style="width:90px"></div>
+<button class="btn" id="play">Play</button><button class="btn alt" id="gen">Generate kalpana swaram</button><button class="btn alt" id="stop">Stop</button></div>
+<div id="lo" class="note" aria-live="polite"></div></section>
+<section id="tala"><h2>The 175 Tālas</h2>
+<p>Seven suḷādi tālas × five jātis × five gatis = 175. The jāti sets the count of each laghu (3, 4, 5, 7 or 9), the gati sets how many mātrās fall in each akṣara (3, 4, 5, 7 or 9).</p>
+<div class="row"><div><label for="tt">Tāla</label><select id="tt"></select></div><div><label for="tj">Jāti</label><select id="tj"></select></div><div><label for="tg">Gati</label><select id="tg"></select></div></div>
+<div id="tout" class="card" aria-live="polite"></div>
+<div class="row"><div><label for="tq">Filter the 175</label><input id="tq" placeholder="e.g. Triputa or 29"></div></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Tāla</th><th>Aṅgas</th><th>Akṣaras</th><th>Mātrās</th><th></th></tr></thead><tbody id="tbl"></tbody></table></div></section>
+
+<section id="analyze"><h2>Analyze a Śloka or Swaras</h2>
+<p>Paste a Sanskrit śloka in IAST transliteration (for example <span class="mono">dharmakṣetre kurukṣetre samavetā yuyutsavaḥ</span>), or a swara phrase such as <span class="mono">S R2 G3 M1 P , D2 N3 S'</span>. Plain letters (s r g m p d n) follow the raga chosen in the Swara Lab; names such as R2 or G3 are checked against all 72 ragas. The tāla chosen in the Tālas tab is used for the fit.</p>
+<textarea id="ain" rows="4" class="mono"></textarea>
+<div class="row"><button class="btn" id="arun">Analyze</button><button class="btn alt" id="adraft">Draft a swara setting for this text</button><button class="btn alt" id="alab">Send to Swara Lab</button></div>
+<div id="aout" class="card" aria-live="polite">Results appear here.</div></section>
+
+<section id="paper"><h2>Research Paper and Presentation</h2>
+<div class="row noprint"><button class="btn" id="pread">Read the paper</button><button class="btn alt" id="ppres">Present as slides</button></div>
+<div id="pdoc"></div>
+<div id="slides" style="display:none"><div class="card sl" id="sl"></div><div class="noprint"><button class="btn alt" id="sprev">Previous</button><button class="btn" id="snext">Next</button><button class="btn alt" id="sfull">Full screen</button></div></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const N="Kanakāṅgī,Ratnāṅgī,Gānamūrti,Vanaspati,Mānavati,Tānarūpi,Senāvati,Hanumatōḍi,Dhenuka,Nāṭakapriya,Kokilapriya,Rūpavati,Gāyakapriya,Vakuḷābharaṇam,Māyāmāḷavagauḷa,Cakravākam,Sūryakāntam,Hāṭakāmbari,Jhaṅkāradhvani,Naṭabhairavi,Kīravāṇi,Kharaharapriya,Gaurīmanōhari,Varuṇapriya,Māraranjani,Cārukēśi,Sarasāṅgi,Harikāmbhōji,Dhīraśaṅkarābharaṇam,Nāganandini,Yāgapriya,Rāgavardhini,Gāṅgēyabhūṣaṇi,Vāgadhīśvari,Śūlini,Calanāṭa,Sālagam,Jalārṇavam,Jhālavarāḷi,Navanītam,Pāvani,Raghupriya,Gavāmbhōdi,Bhavapriya,Śubhapantuvarāḷi,Ṣaḍvidhamārgiṇi,Suvarṇāṅgi,Divyamaṇi,Dhavaḷāmbari,Nāmanārāyaṇi,Kāmavardhini,Rāmapriya,Gamanāśrama,Viśvambhari,Śyāmaḷāṅgi,Ṣaṇmukhapriya,Simhēndramadhyamam,Hēmavati,Dharmavati,Nītimati,Kāntāmaṇi,Ṛṣabhapriya,Latāṅgi,Vācaspati,Mēcakalyāṇi,Citrāmbari,Sucaritra,Jyōtisvarūpini,Dhātuvardhini,Nāsikābhūṣaṇi,Kōsalam,Rasikapriya".split(",");
+const CH="Indu,Netra,Agni,Veda,Bāṇa,Ṛtu,Ṛṣi,Vasu,Brahma,Diśi,Rudra,Āditya".split(",");
+const RG=[["R1","G1",1,2],["R1","G2",1,3],["R1","G3",1,4],["R2","G2",2,3],["R2","G3",2,4],["R3","G3",3,4]];
+const DN=[["D1","N1",8,9],["D1","N2",8,10],["D1","N3",8,11],["D2","N2",9,10],["D2","N3",9,11],["D3","N3",10,11]];
+const RT=[[1,1],[16,15],[9,8],[6,5],[5,4],[4,3],[45,32],[3,2],[8,5],[5,3],[9,5],[15,8]];
+const K=[["Tyāgarāja","Endaro Mahānubhāvulu","Śrī",22],["Tyāgarāja","Sādhinchane","Ārabhi",29],["Tyāgarāja","Jagadānanda Kāraka","Nāṭa",36],["Tyāgarāja","Duḍukugala","Gauḷa",15],["Tyāgarāja","Kana Kana Ruciraa","Varāḷi",39],["Tyāgarāja","Śōbhillu Saptaswara","Jaganmōhini",15],["Tyāgarāja","Nagumōmu Ganaleni","Abhēri",22],["Tyāgarāja","Entarā Nītana","Harikāmbhōji",28],["Tyāgarāja","Dorakunā Ituvanti Sēva","Bilahari",29],
+["Dīkṣitar","Vātāpi Gaṇapatim","Hamsadhvani",29],["Dīkṣitar","Akṣayaliṅga Vibhō","Śaṅkarābharaṇam",29],["Dīkṣitar","Kamalāmbām Bhajarē","Kalyāṇi",65],["Dīkṣitar","Kamalāmbā Saṁrakṣatu","Ānandabhairavi",20],["Dīkṣitar","Bālagōpāla","Bhairavi",20],["Dīkṣitar","Śrī Sarasvati Namōstutē","Ārabhi",29],["Dīkṣitar","Hastivadanāya Namastē","Sāvēri",15],["Dīkṣitar","Cētaśrī Bālakṛṣṇam","Dvijāvanti",28],
+["Śyāma Śāstri","Rāve Himagiri Kumāri","Tōḍi",8],["Śyāma Śāstri","Swarajati (Kāmākṣi)","Bhairavi",20],["Śyāma Śāstri","Māyamma","Āhiri",15],["Śyāma Śāstri","Nannu Brōvu Lalitā","Lalita",15],["Śyāma Śāstri","Śaṅkari Śaṅku","Sāvēri",15],["Śyāma Śāstri","Talli Ninnu Nera","Ānandabhairavi",20]];
+try{const s=JSON.parse(localStorage.getItem("sl_k")||"[]");s.forEach(x=>K.push(x))}catch(e){}
+const $=id=>document.getElementById(id);
+function M(n){const c=Math.floor((n-1)/6),p=(n-1)%6,a=RG[c%6],b=DN[p],m=n>36;
+return{n,name:N[n-1],c,p,notes:["S",a[0],a[1],m?"M2":"M1","P",b[0],b[1]],semis:[0,a[2],a[3],m?6:5,7,b[2],b[3]]}}
+const f=([a,b])=>a+"/"+b,cents=([a,b])=>Math.round(1200*Math.log2(a/b));
+const sel={n:0};
+// tabs
+const T=[["intro","Introduction"],["mela","Melakartas"],["kritis","Kṛtis"],["neuro","Manodharma and Neuro"],["tala","Tālas (175)"],["lab","Swara Lab"],["analyze","Analyze"],["paper","Paper and Slides"]];
+function show(id){T.forEach(([k])=>{$(k).classList.toggle("on",k===id)});[...$("tabs").children].forEach(b=>b.setAttribute("aria-selected",b.dataset.k===id))}
+T.forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.k=k;b.setAttribute("role","tab");b.onclick=()=>show(k);$("tabs").appendChild(b)});
+show("intro");
+// chart
+$("cf").innerHTML='<option value="">All chakras</option>'+CH.map((c,i)=>`<option value="${i}">${i+1}. ${c}</option>`).join("");
+$("lm").innerHTML=N.map((x,i)=>`<option value="${i+1}"${i==28?" selected":""}>${i+1}. ${x}</option>`).join("");
+function chart(){const q=$("q").value.trim().toLowerCase(),cf=$("cf").value;let h="";
+for(let c=0;c<12;c++){h+=`<div class="rowh">${c+1}. ${CH[c]}</div>`;
+for(let p=0;p<6;p++){const n=c*6+p+1,m=M(n),hit=(!q||m.name.toLowerCase().includes(q)||String(n)===q)&&(cf===""||+cf===c);
+h+=`<button class="cell${hit?"":" dim"}${sel.n===n?" sel":""}" data-n="${n}"><b>${n}</b>${m.name}</button>`}}
+$("grid").innerHTML=h;$("grid").querySelectorAll(".cell").forEach(b=>b.onclick=()=>open(+b.dataset.n))}
+$("q").oninput=chart;$("cf").onchange=chart;
+function open(n){sel.n=n;chart();const m=M(n),s=m.semis,up=m.notes.join(" ")+" S'",dn=[...m.notes].reverse().join(" ");
+const gaps=s.map((v,i)=>(i<6?s[i+1]:12)-v),big=gaps.filter(g=>g>=3).length;
+const idx=(s.slice(1).reduce((t,v)=>t+Math.log2(RT[v][0]*RT[v][1]),0)/6).toFixed(2);
+const rat=s.map((v,i)=>`<tr><td>${m.notes[i]}</td><td>${v}</td><td>${f(RT[v])}</td><td>${cents(RT[v])}</td></tr>`).join("");
+const ks=K.filter(k=>k[3]===n).map(k=>`${k[1]} (${k[0]}, ${k[2]})`);
+$("detail").innerHTML=`<h2 style="margin-top:0">${n}. ${m.name}</h2><p class="mono">Ārōhaṇa: ${up}<br>Avarōhaṇa: S' ${dn}</p>
+<h3>Mathematics</h3><p>n − 1 = ${n-1} = 6 × ${m.c} + ${m.p}. Chakra ${m.c+1} (${CH[m.c]}) selects ${m.notes[3]} and ${m.notes[1]}${m.notes[2]}; position ${m.p+1} selects ${m.notes[5]}${m.notes[6]}. Semitone positions: ${s.join(", ")}, 12. Step sizes: ${gaps.join(" ")} (sum 12). Large steps (3 or more): ${big}. Harmonic-simplicity index: ${idx} (lower is simpler).</p>
+<div class="wrap"><table><thead><tr><th>Swara</th><th>Semitones</th><th>Just ratio</th><th>Cents</th></tr></thead><tbody>${rat}</tbody></table></div>
+<h3>Philosophical lens</h3><p>Sa and Pa are fixed (aṣṭala) in every melakarta, a stable ground against which the other notes vary. This raga is the ${m.p+1}${["st","nd","rd","th","th","th"][m.p]} in the ${CH[m.c]} chakra, whose number-word marks position ${m.c+1} of 12. In the traditional reading the ${m.n>36?"prati (M2)":"śuddha (M1)"} madhyama divides the scale into a lower half (Sa to Ma) and an upper half (Pa to Sa), so the scale has the form of a fourth plus a fifth-based upper tetrachord. These are interpretive conventions of the tradition, not acoustic facts.</p>
+<h3>Neuro-research handles</h3><p>Use the simplicity index and large-step count above as covariates. Compare ālāpana and kalpana swaram in this raga against a raga with a very different index. Control for listener familiarity.</p>
+<h3>Kṛtis linked to this raga</h3><p>${ks.length?ks.join("; "):"None in the index yet. Add one in the Kṛtis tab."}</p>
+<button class="btn" id="tolab">Open in Swara Lab</button>`;
+$("tolab").onclick=()=>{$("lm").value=n;show("lab")}}
+// kritis
+function kr(){const c=$("kf").value;$("kt").innerHTML=K.filter(k=>c==="All"||k[0]===c).map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td><button class="btn alt" data-m="${k[3]}">${k[3]}. ${N[k[3]-1]}</button></td></tr>`).join("");
+$("kt").querySelectorAll("button").forEach(b=>b.onclick=()=>{show("mela");open(+b.dataset.m)})}
+$("kf").onchange=kr;
+$("aadd").onclick=()=>{const c=$("ac").value.trim(),t=$("at").value.trim(),r=$("ar").value.trim(),m=+$("am").value;if(!c||!t||!r||!(m>=1&&m<=72))return;
+K.push([c,t,r,m]);try{localStorage.setItem("sl_k",JSON.stringify(K.slice(23)))}catch(e){}kr();["ac","at","ar","am"].forEach(i=>$(i).value="")};
+// lab
+let ctx=null,stopAt=0,timers=[];
+function parseCustom(){const o={};$("lc").value.split("\n").forEach(l=>{const m=l.match(/^\s*([A-Z]\w*)\s*=\s*([\d.]+)(?:\s*\/\s*([\d.]+))?\s*$/);if(m){const v=m[3]?m[2]/m[3]:+m[2];if(v>0.5&&v<4)o[m[1]]=v}});return o}
+function ratios(){const s=M(+$("lm").value).semis;return s.map(v=>RT[v][0]/RT[v][1])}
+function toks(){const r=ratios(),cu=parseCustom(),out=[];
+$("ln").value.trim().split(/\s+/).forEach(t=>{if(t==="-")return out.push(null);if(t===",")return out.push("hold");
+if(cu[t])return out.push(cu[t]);const m=t.match(/^([srgmpdnSRGMPDN])(['.]?)$/);if(!m)return;
+let v=r["srgmpdn".indexOf(m[1].toLowerCase())];if(m[2]==="'")v*=2;if(m[2]===".")v/=2;out.push(v)});return out}
+function play(){stopNow();ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const sa=+$("lt").value||220,d=1/(+$("lb").value||3),ev=[];
+toks().forEach(v=>{if(v==="hold"){if(ev.length)ev[ev.length-1].l++;return}ev.push({v:v,l:1})});let t=ctx.currentTime+.1;
+ev.forEach(e=>{const L=e.l*d;if(e.v!==null){const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=sa*e.v;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.linearRampToValueAtTime(0.0001,t+L*.95);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+L)}t+=L});
+$("lo").textContent=`Playing ${ev.length} notes in ${M(+$("lm").value).name}.`}
+function stopNow(){if(ctx){ctx.close();ctx=null}}
+$("play").onclick=play;$("stop").onclick=()=>{stopNow();$("lo").textContent="Stopped."};
+$("gen").onclick=()=>{const n=Math.max(4,+$("lk").value||16),L="srgmpdn";let d=[0,2,4][Math.floor(Math.random()*3)],o=[];
+for(let i=0;i<n-1;i++){o.push(d);d+=[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)];d=Math.max(0,Math.min(7,d))}o.push(0);
+const nm=x=>x===7?"s'":L[x];$("ln").value=o.map((x,i)=>i&&o[i-1]===x?",":nm(x)).join(" ");$("lo").textContent="Kalpana swaram generated within the raga and resolved on Sa. Edit it, then press Play."};
+
+// ---- tala
+const TL=[["Dhruva","LDLL"],["Maṭhya","LDL"],["Rūpaka","DL"],["Jhampa","LUD"],["Triputa","LDD"],["Aṭa","LLDD"],["Eka","L"]];
+const JT=[["Tisra",3],["Caturaśra",4],["Khaṇḍa",5],["Miśra",7],["Saṅkīrṇa",9]];
+function tala(t,j,g){const a=[...TL[t][1]].map(x=>x==="L"?JT[j][1]:x==="D"?2:1),ak=a.reduce((x,y)=>x+y,0),gn=JT[g][1];
+return{t,j,g,nm:JT[j][0]+" jāti "+TL[t][0]+(t===4&&j===1?" (Ādi)":"")+", "+JT[g][0]+" gati",ang:[...TL[t][1]].map(x=>x==="L"?"I"+JT[j][1]:x==="D"?"O":"U").join(" "),ak,gn,mt:ak*gn}}
+const ALLT=[];for(let t=0;t<7;t++)for(let j=0;j<5;j++)for(let g=0;g<5;g++)ALLT.push(tala(t,j,g));
+$("tt").innerHTML=TL.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("");
+$("tj").innerHTML=JT.map((x,i)=>`<option value="${i}">${x[0]} (${x[1]})</option>`).join("");
+$("tg").innerHTML=JT.map((x,i)=>`<option value="${i}">${x[0]} (${x[1]})</option>`).join("");
+$("tt").value=4;$("tj").value=1;$("tg").value=1;
+const cur=()=>tala(+$("tt").value,+$("tj").value,+$("tg").value);
+function rt(){const x=cur();$("tout").innerHTML=`<b>${x.nm}</b><br>Aṅgas: <span class="mono">${x.ang}</span> (I = laghu, O = drutam, U = anudrutam)<br>${x.ak} akṣaras × ${x.gn} mātrās per akṣara = ${x.mt} mātrās per āvartana.`;
+const q=$("tq").value.trim().toLowerCase();
+$("tbl").innerHTML=ALLT.map((y,i)=>({y,i})).filter(({y,i})=>!q||y.nm.toLowerCase().includes(q)||String(i+1)===q).map(({y,i})=>`<tr><td>${i+1}</td><td>${y.nm}</td><td class="mono">${y.ang}</td><td>${y.ak}</td><td>${y.mt}</td><td><button class="btn alt" data-i="${i}">Use</button></td></tr>`).join("");
+$("tbl").querySelectorAll("button").forEach(b=>b.onclick=()=>{const y=ALLT[+b.dataset.i];$("tt").value=y.t;$("tj").value=y.j;$("tg").value=y.g;rt();window.scrollTo(0,0)})}
+["tt","tj","tg"].forEach(i=>$(i).onchange=rt);$("tq").oninput=rt;rt();
+// ---- analysis
+const NM={S:0,R1:1,R2:2,R3:3,G1:2,G2:3,G3:4,M1:5,M2:6,P:7,D1:8,D2:9,D3:10,N1:9,N2:10,N3:11};
+let lastSyl=[];
+function ptok(txt){const m=M(+$("lm").value),o=[],ex=new Set();
+txt.trim().split(/\s+/).forEach(t=>{if(t==="-"||t==="|")return;if(t===","){if(o.length)o[o.length-1].h++;return}
+const q=t.match(/^([SRGMPDNsrgmpdn])([123]?)(['.]?)$/);if(!q)return;const L=q[1].toUpperCase();let nm,sm;
+if(q[2]&&NM[L+q[2]]!==undefined){nm=L+q[2];sm=NM[nm];ex.add(nm)}else{const i="SRGMPDN".indexOf(L);nm=m.notes[i];sm=m.semis[i]}
+sm+=q[3]==="'"?12:q[3]==="."?-12:0;o.push({nm,sm,h:1})});return{o,ex,m}}
+function aSwara(txt){const{o,ex,m}=ptok(txt);if(!o.length)return"<p>No swaras recognised. Use S R1 R2 R3 G1 G2 G3 M1 M2 P D1 D2 D3 N1 N2 N3 or plain letters.</p>";
+const p=o.map(x=>x.sm),n=o.length,g=p.slice(1).map((v,i)=>v-p[i]),up=g.filter(x=>x>0).length,dn=g.filter(x=>x<0).length,rp=g.filter(x=>!x).length;
+let tr=0;for(let i=1;i<g.length;i++)if(g[i]*g[i-1]<0)tr++;
+const lp=Math.max(0,...g.map(Math.abs)),f={};o.forEach(x=>f[x.nm]=(f[x.nm]||0)+1);
+const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]+" ×"+e[1]).join(", ");
+const iv={};g.forEach(x=>{const k=Math.abs(x);iv[k]=(iv[k]||0)+1});const ivs=Object.entries(iv).sort((a,b)=>a[0]-b[0]).map(e=>e[0]+" st ×"+e[1]).join(", ");
+const ms=[];for(let k=1;k<=72;k++){const r=M(k);if([...ex].every(x=>r.notes.includes(x)))ms.push(k+". "+r.name)}
+const X=cur(),beats=o.reduce((a,x)=>a+x.h,0),last=o[n-1].nm;
+let h=`<h3>Swara analysis in ${m.name}</h3><p>${n} notes, ${beats} beats. Pitch range ${Math.max(...p)-Math.min(...p)} semitones. Most used: ${top}. Ascending steps ${up}, descending ${dn}, repeats ${rp}, direction changes ${tr}. Largest leap ${lp} semitones. Interval content: ${ivs||"none"}. Ends on ${last}.</p>`;
+h+=`<p>Explicit variants used: ${[...ex].join(", ")||"none"}. ${ex.size?`Melakartas containing all of them: ${ms.length}${ms.length?" (":""}${ms.slice(0,12).join("; ")}${ms.length>12?"; …":""}${ms.length?")":""}.`:"With no explicit variants, the phrase is compatible with all 72 melakartas."}</p>`;
+h+=`<p>Tāla fit: ${X.nm}, ${X.mt} mātrās per āvartana. At one note per akṣara the phrase fills ${(beats/X.ak).toFixed(2)} āvartanas; at one note per mātrā, ${(beats/X.mt).toFixed(2)}.</p><h3>For composing</h3><ul>`;
+if(lp>=7)h+=`<li>Leaps of up to ${lp} semitones: follow the leap with a held or stepwise note so the ear can settle.</li>`;
+if(tr>n*0.4)h+=`<li>Frequent direction changes (vakra phrasing): this suits gamaka-rich, ālāpana-like lines; keep sāhitya syllables to the long notes.</li>`;
+if(rp>n*0.25)h+=`<li>Many repeated notes: a syllabic, rhythmic character that suits pallavi text or a jati-like passage.</li>`;
+if(last!=="S"&&last!=="S'")h+=`<li>The phrase ends on ${last}, not Sa. It reads as a mid-line or question phrase; resolve on Sa at the sama for closure.</li>`;
+if(Math.abs(beats/X.mt-Math.round(beats/X.mt))>0.01&&Math.abs(beats/X.ak-Math.round(beats/X.ak))>0.01)h+=`<li>The length does not fill whole āvartanas in this tāla; add or trim ${X.ak-(beats%X.ak)} notes (one per akṣara) or add rests.</li>`;
+return h+`<li>Try the same phrase in a raga with a different simplicity index and compare the mood.</li></ul>`}
+function syl(txt){let s=txt.toLowerCase().replace(/[^a-zāīūṛṝḷḹṅñṭḍṇśṣṃṁḥ\s]/g," ").replace(/([kgcjṭḍtdpb])h/g,"K").replace(/ai/g,"E").replace(/au/g,"O");
+const V="aāiīuūṛṝḷḹeoEO",LV="āīūṝḹeoEO",c=[...s],out=[];
+c.forEach((x,i)=>{if(!V.includes(x))return;let gu=LV.includes(x),k=i+1,cc=0;if("ṃṁḥ".includes(c[k]||""))gu=true;
+while(k<c.length&&!V.includes(c[k])){if(c[k]!==" "&&!"ṃṁḥ".includes(c[k]))cc++;k++}if(k<c.length&&cc>=2)gu=true;if(k>=c.length&&cc>=2)gu=true;out.push(gu)});return out}
+const MET={8:"Anuṣṭubh (śloka)",11:"Triṣṭubh family (for example Indravajrā, Upendravajrā, Śālinī)",12:"Jagatī family (for example Vaṁśastha, Drutavilambita)",14:"Vasantatilakā",15:"Mālinī",17:"Mandākrāntā, Śikhariṇī or related",19:"Śārdūlavikrīḍita",21:"Sragdharā"};
+function aShloka(txt){const gs=syl(txt);lastSyl=gs;if(!gs.length)return"<p>No syllables found. Enter the śloka in IAST transliteration (Devanāgarī is not read directly).</p>";
+const n=gs.length,mt=gs.reduce((a,x)=>a+(x?2:1),0),X=cur(),q=n%4===0?4:1,pl=n/q;let pat="";
+for(let i=0;i<q;i++)pat+=`<span class="mono">${gs.slice(i*pl,(i+1)*pl).map(x=>x?"G":"L").join("")}</span><br>`;
+let h=`<h3>Śloka analysis</h3><p>${n} syllables (${gs.filter(x=>x).length} guru, ${gs.filter(x=>!x).length} laghu), ${mt} mātrās with laghu = 1 and guru = 2.</p><p>${q===4?"Pāda patterns (L = laghu, G = guru):":"Pattern (L = laghu, G = guru):"}<br>${pat}</p>`;
+h+=q===4?`<p>${pl} syllables per pāda. Candidate metre family by syllable count: ${MET[pl]||"not in the common list; check for a samavṛtta of "+pl+" syllables or a mātrā-based metre"}. This is a syllable-count guess, not a full metre identification, and the last syllable of each pāda may count as long.</p>`:`<p>The syllable count does not divide into four equal pādas, so the metre family is not guessed.</p>`;
+h+=`<p>Tāla fit: ${X.nm} (${X.ak} akṣaras, ${X.mt} mātrās). One syllable per akṣara gives ${(n/X.ak).toFixed(2)} āvartanas; one mātrā per akṣara gives ${(mt/X.ak).toFixed(2)}.</p><h3>For composing</h3><ul><li>Place each guru syllable on a held note or two akṣaras so the text keeps its natural lengths.</li>${q===4?`<li>Set each pāda as one phrase and end the second and fourth pādas on stronger resting notes (Sa, Pa or Ga).</li>`:""}<li>Use “Draft a swara setting for this text” for a starting melody in the raga chosen in the Swara Lab.</li></ul>`;return h}
+function draft(){if(!lastSyl.length)aShloka($("ain").value);const L="srgmpdn";let d=[0,2,4][Math.floor(Math.random()*3)],o=[];
+lastSyl.forEach((gu,i)=>{o.push((d===7?"s'":L[d])+(gu?" ,":""));d+=[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)];d=Math.max(0,Math.min(7,d));if(i%8===7)o.push("|")});
+const t=o.join(" ");$("ln").value=t;return t}
+$("arun").onclick=()=>{const t=$("ain").value;$("aout").innerHTML=/^[SRGMPDNsrgmpdn123'.,\-|\s]+$/.test(t)&&/[SRGMPDNsrgmpdn]/.test(t)?aSwara(t):aShloka(t)};
+$("adraft").onclick=()=>{aShloka($("ain").value);const t=draft();$("aout").innerHTML+=`<h3>Draft setting in ${M(+$("lm").value).name}</h3><p class="mono">${t}</p><p>One syllable per note, guru syllables held. It is also loaded in the Swara Lab.</p>`};
+$("alab").onclick=()=>{const t=$("ain").value;if(/^[SRGMPDNsrgmpdn123'.,\-|\s]+$/.test(t))$("ln").value=t;show("lab")};
+// ---- paper and slides
+function stats(){let lo={i:99},hi={i:-1},bg=0,m2=0;for(let k=1;k<=72;k++){const r=M(k),s=r.semis,ix=s.slice(1).reduce((t,v)=>t+Math.log2(RT[v][0]*RT[v][1]),0)/6;
+if(ix<lo.i)lo={i:ix,n:r.name,k};if(ix>hi.i)hi={i:ix,n:r.name,k};if(s.map((v,i)=>(i<6?s[i+1]:12)-v).some(g=>g>=3))bg++;if(s[3]===6)m2++}
+const mts=ALLT.map(x=>x.mt),mn=ALLT.reduce((a,b)=>b.mt<a.mt?b:a),mx=ALLT.reduce((a,b)=>b.mt>a.mt?b:a);return{lo,hi,bg,m2,mn,mx,dist:new Set(mts).size}}
+let SL=[],si=0;
+function paper(){const S=stats();
+$("pdoc").innerHTML=`<h1 style="font-size:28px">A Computational Framework for the Melakarta Scheme, the 175 Tālas and Manodharma: Mathematics, Interpretation and Composition Support</h1>
+<h2>Abstract</h2><p>This paper presents a framework that regenerates the 72-melakarta scheme and the 175-tāla system from their combinatorial rules and couples them to tools that analyse swara sequences and Sanskrit verse as an aid to composition. All 72 parent scales and all 175 tālas are derived rather than tabulated. The framework adds interval and just-ratio arithmetic for each raga, a syllable-weight and metre-family analysis for ślokas, a tāla-fit calculation, and an index of kṛtis by Dīkṣitar, Śyāma Śāstri and Tyāgarāja. Interpretive and neuro-scientific readings are offered as hypotheses for study design.</p>
+<h2>1. Introduction</h2><p>The melakarta scheme systematised in the seventeenth century by Veṅkaṭamakhin, and extended to 72 scales by Govindācārya, treats raga as a structured space. The suḷādi tāla system does the same for rhythm. Composers and dancers who want to write new work usually meet these systems as lists. Here they are treated as generative rules, which makes every raga and tāla computable and comparable.</p>
+<h2>2. Method</h2><p>Melakartas: with n − 1 = 6c + p, the chakra c (0 to 11) selects the madhyama (M1 for c < 6, M2 otherwise) and the Ri–Ga pair, and p (0 to 5) selects the Dha–Ni pair, giving 2 × 6 × 6 = 72 scales. Each swara is mapped to a semitone position and a just-intonation ratio. Tālas: seven suḷādi tālas (Dhruva, Maṭhya, Rūpaka, Jhampa, Triputa, Aṭa, Eka) are combined with five jātis (3, 4, 5, 7, 9) that set the laghu length and five gatis (3, 4, 5, 7, 9) that set mātrās per akṣara, giving 7 × 5 × 5 = 175. Śloka analysis assigns guru weight to long vowels and to vowels before anusvāra, visarga or a consonant cluster, and groups syllables into pādas.</p>
+<h2>3. Results</h2><p>The 72 scales divide evenly into ${72-S.m2} with M1 and ${S.m2} with M2. ${S.bg} contain at least one step of three semitones or more. The harmonic-simplicity index, the mean log₂ of numerator × denominator of the just ratios of the six non-tonic notes, ranges from ${S.lo.i.toFixed(2)} (${S.lo.k}. ${S.lo.n}) to ${S.hi.i.toFixed(2)} (${S.hi.k}. ${S.hi.n}). Across the 175 tālas, the length of one āvartana ranges from ${S.mn.mt} mātrās (${S.mn.nm}) to ${S.mx.mt} mātrās (${S.mx.nm}), with ${S.dist} distinct totals.</p>
+<h2>4. Interpretation</h2><p>Philosophical reading: Sa and Pa are fixed in every melakarta, and the variable notes are read in the tradition as modulations around a stable ground; the chakra number-words give each group of six a place in a cycle of twelve. These are interpretive conventions, not acoustic facts. Neuro-scientific reading: studies of jazz improvisation (Limb and Braun, 2008) report reduced dorsolateral prefrontal and increased medial prefrontal activity during improvisation. The hypothesis proposed here is that rāga ālāpana and kalpana swaram show comparable patterns, that niraval additionally loads language and working-memory systems, and that raga-level covariates such as the simplicity index should be controlled in any such study.</p>
+<h2>5. Application to Composition</h2><p>A composer chooses a raga and a tāla, enters a śloka or a swara phrase, reads the analysis (syllable weights, metre family, leaps, direction changes, compatible ragas, āvartana fit), requests a draft setting, auditions it in the Swara Lab with custom swaras if desired, and exports the result.</p>
+<h2>6. Limitations</h2><p>The kṛti index is a seed set. Just-intonation ratios are a modelling choice; performed intonation depends on gamaka, raga and artist. Metre identification uses syllable counts only. The neuro-scientific proposals are untested here and are not clinical claims.</p>
+<h2>References</h2><p>Limb, C. J. and Braun, A. R. (2008). Neural substrates of spontaneous musical performance: an fMRI study of jazz improvisation. PLoS ONE 3(2): e1679.</p><p>Veṅkaṭamakhin. Caturdaṇḍī-prakāśikā (c. 1650).</p><p>Sambamoorthy, P. South Indian Music (multi-volume standard text).</p>`;
+SL=[["The question","<p>Raga and tāla are usually learned as lists. What if they are rules that a composer can compute with?</p>"],
+["72 melakartas",`<p>2 madhyamas × 6 Ri–Ga pairs × 6 Dha–Ni pairs = 72. ${72-S.m2} with M1, ${S.m2} with M2.</p>`],
+["175 tālas",`<p>7 tālas × 5 jātis × 5 gatis = 175. One āvartana runs from ${S.mn.mt} to ${S.mx.mt} mātrās.</p>`],
+["Interpretation","<p>Fixed Sa and Pa as ground, variable notes as modulation, twelve chakras as a cycle. A traditional reading, not an acoustic fact.</p>"],
+["Neuro hypotheses","<p>Dharma, manodharma, niraval and kalpana swaram load memory, prefrontal control, language and counting differently. Raga covariates keep studies clean.</p>"],
+["From śloka to song","<p>Syllable weights, metre family and tāla fit turn a verse into a setting. Swara phrases are checked for leaps, contour and compatible ragas.</p>"],
+["Limits","<p>Seed kṛti set. Just ratios are a model. Metre by syllable count. Hypotheses untested.</p>"],
+["Next","<p>Extend the kṛti corpus, add janya ragas, validate the neuro hypotheses with recordings and a lab partner.</p>"]];si=0;slide(0)}
+function slide(i){si=(i+SL.length)%SL.length;$("sl").innerHTML=`<h2>${SL[si][0]}</h2>${SL[si][1]}<p class="note">${si+1} of ${SL.length}</p>`}
+$("pread").onclick=()=>{$("pdoc").style.display="";$("slides").style.display="none"};
+$("ppres").onclick=()=>{$("pdoc").style.display="none";$("slides").style.display="";slide(0)};
+$("sprev").onclick=()=>slide(si-1);$("snext").onclick=()=>slide(si+1);
+$("sfull").onclick=()=>{try{$("slides").requestFullscreen()}catch(e){}};
+document.addEventListener("keydown",e=>{if($("slides").offsetParent){if(e.key==="ArrowRight")slide(si+1);if(e.key==="ArrowLeft")slide(si-1)}});
+paper();
+// ---- export
+function blocks(){const out=[],add=(el)=>el.querySelectorAll("h1,h2,h3,p,li,tr").forEach(e=>{const t=(e.tagName==="TR"?[...e.children].map(c=>c.innerText).join(" | "):e.innerText).trim();if(t)out.push({t,b:/^H/.test(e.tagName)})});
+out.push({t:"Sangīta Library report",b:true});add($("pdoc"));
+if(sel.n){out.push({t:"Selected raga",b:true});add($("detail"))}
+out.push({t:"Selected tāla",b:true});out.push({t:$("tout").innerText});
+if($("aout").innerText.length>25){out.push({t:"Analysis",b:true});add($("aout"))}return out}
+let DL=null;try{window.claude&&claude.use("downloads").then(d=>{DL=d})}catch(e){}
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
+$("xdoc").onclick=async()=>{if(!window.JSZip){$("xmsg").textContent="Word export is not available in this view.";return}
+const hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',z=new JSZip();
+z.file("[Content_Types].xml",hd+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file("_rels/.rels",hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file("word/document.xml",hd+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+blocks().map(b=>`<w:p><w:r>${b.b?'<w:rPr><w:b/><w:sz w:val="28"/></w:rPr>':""}<w:t xml:space="preserve">${esc(b.t)}</w:t></w:r></w:p>`).join("")+"</w:body></w:document>");
+try{const bl=await z.generateAsync({type:"blob"});if(DL)await DL.save({filename:"sangita-library-report.docx",data:bl});else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="sangita-library-report.docx";document.body.appendChild(a);a.click();a.remove()}$("xmsg").textContent="Word file saved."}catch(e){$("xmsg").textContent=e&&e.code==="declined"?"Save cancelled.":"The Word file could not be saved here."}};
+$("xpdf").onclick=()=>{if(!window.claude){window.print();return}$("xmsg").textContent="Open the artifact’s Export menu and choose PDF. The print layout includes every section."};
+chart();kr();
+</script></body></html>
